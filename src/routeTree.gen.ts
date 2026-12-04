@@ -10,33 +10,69 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AutoclipsIndexRouteImport } from './routes/autoclips.index'
+import { Route as AutoclipsPrivacidadeRouteImport } from './routes/autoclips.privacidade'
+import { Route as AutoclipsTermosRouteImport } from './routes/autoclips.termos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AutoclipsIndexRoute = AutoclipsIndexRouteImport.update({
+  id: '/autoclips/',
+  path: '/autoclips/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutoclipsPrivacidadeRoute = AutoclipsPrivacidadeRouteImport.update({
+  id: '/autoclips/privacidade',
+  path: '/autoclips/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutoclipsTermosRoute = AutoclipsTermosRouteImport.update({
+  id: '/autoclips/termos',
+  path: '/autoclips/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/autoclips/privacidade': typeof AutoclipsPrivacidadeRoute
+  '/autoclips/termos': typeof AutoclipsTermosRoute
+  '/autoclips/': typeof AutoclipsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/autoclips/privacidade': typeof AutoclipsPrivacidadeRoute
+  '/autoclips/termos': typeof AutoclipsTermosRoute
+  '/autoclips': typeof AutoclipsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/autoclips/privacidade': typeof AutoclipsPrivacidadeRoute
+  '/autoclips/termos': typeof AutoclipsTermosRoute
+  '/autoclips/': typeof AutoclipsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/autoclips/privacidade' | '/autoclips/termos' | '/autoclips/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/autoclips/privacidade' | '/autoclips/termos' | '/autoclips'
+  id:
+    | '__root__'
+    | '/'
+    | '/autoclips/privacidade'
+    | '/autoclips/termos'
+    | '/autoclips/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AutoclipsPrivacidadeRoute: typeof AutoclipsPrivacidadeRoute
+  AutoclipsTermosRoute: typeof AutoclipsTermosRoute
+  AutoclipsIndexRoute: typeof AutoclipsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +84,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/autoclips/': {
+      id: '/autoclips/'
+      path: '/autoclips'
+      fullPath: '/autoclips/'
+      preLoaderRoute: typeof AutoclipsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/autoclips/privacidade': {
+      id: '/autoclips/privacidade'
+      path: '/autoclips/privacidade'
+      fullPath: '/autoclips/privacidade'
+      preLoaderRoute: typeof AutoclipsPrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/autoclips/termos': {
+      id: '/autoclips/termos'
+      path: '/autoclips/termos'
+      fullPath: '/autoclips/termos'
+      preLoaderRoute: typeof AutoclipsTermosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AutoclipsPrivacidadeRoute: AutoclipsPrivacidadeRoute,
+  AutoclipsTermosRoute: AutoclipsTermosRoute,
+  AutoclipsIndexRoute: AutoclipsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
