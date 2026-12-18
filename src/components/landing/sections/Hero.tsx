@@ -132,9 +132,8 @@ export function Hero() {
 
           {/* Apresentação */}
           <motion.p variants={fadeUp} className="mt-5 text-sm text-muted-foreground">
-            Ajudo empresas a{" "}
-            <span className="font-medium text-foreground">digitalizar processos, automatizar tarefas</span>{" "}
-            e fortalecer sua presença online com soluções desenvolvidas sob medida.
+            Sou <span className="font-medium text-foreground">João Kelvin</span>, desenvolvedor Full Stack
+            em Teresina-PI, à frente da <span className="font-medium text-foreground">JK Systems</span>.
           </motion.p>
 
           {/* Botões */}
