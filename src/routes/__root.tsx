@@ -34,7 +34,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -75,23 +75,29 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "João Kelvin — Desenvolvedor Freelancer | Sites, Sistemas e Automações" },
+      { title: "JK Systems | João Kelvin — Sites, Sistemas e Automações" },
       {
         name: "description",
         content:
           "Desenvolvimento de sites, sistemas web e automações sob medida para empresas que desejam crescer com tecnologia.",
       },
-      { name: "author", content: "João Kelvin" },
+      { name: "author", content: "João Kelvin — JK Systems" },
       { name: "theme-color", content: "#0B0B0B" },
-      { property: "og:title", content: "João Kelvin — Soluções Digitais" },
+      { property: "og:title", content: "JK Systems | Soluções Digitais" },
       {
         property: "og:description",
         content: "Sites, sistemas web e automações sob medida para acelerar seu negócio.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "João Kelvin" },
+      { property: "og:site_name", content: "JK Systems" },
+      { property: "og:url", content: "https://joaokelvindev.vercel.app/" },
+      { property: "og:image", content: "https://joaokelvindev.vercel.app/og-image.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:locale", content: "pt_BR" },
+      { name: "twitter:image", content: "https://joaokelvindev.vercel.app/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "João Kelvin — Soluções Digitais" },
+      { name: "twitter:title", content: "JK Systems | Soluções Digitais" },
       {
         name: "twitter:description",
         content: "Sites, sistemas web e automações sob medida para acelerar seu negócio.",
@@ -99,7 +105,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "canonical", href: "https://joaokelvindev.vercel.app/" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",
@@ -121,7 +129,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           jobTitle: "Desenvolvedor de Software",
           description:
             "Desenvolvedor freelancer especializado em sites, sistemas web e automações.",
-          url: "/",
+          url: "https://joaokelvindev.vercel.app/",
+          worksFor: { "@type": "Organization", name: "JK Systems" },
+          address: { "@type": "PostalAddress", addressLocality: "Teresina", addressRegion: "PI", addressCountry: "BR" },
         }),
       },
     ],
