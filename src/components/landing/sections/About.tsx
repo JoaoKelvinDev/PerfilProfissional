@@ -1,7 +1,7 @@
 import logoPerfil from "../../../assets/logo-perfil.png";
 
 import { motion } from "motion/react";
-import { Briefcase, Github, GraduationCap, Instagram, Linkedin, MapPin, Sparkles } from "lucide-react";
+import { Bot, Briefcase, Github, GraduationCap, Instagram, LayoutGrid, Linkedin, MapPin, Server, Sparkles } from "lucide-react";
 
 import { SOCIAL } from "@/lib/site";
 
@@ -10,40 +10,57 @@ import { fadeUp, stagger } from "../shared/motion";
 import { Reveal } from "../shared/Reveal";
 import { SectionHeading } from "../shared/SectionHeading";
 
-const STACK = [
-  "Python",
-  "FastAPI",
-  "PostgreSQL",
-  "React",
-  "TypeScript",
-  "Node.js",
-  "Express",
-  "Git",
-  "Docker",
+const SKILLS = [
+  {
+    icon: Server,
+    title: "Back-End, Dados e Auth",
+    items: ["Python", "FastAPI", "SQLAlchemy", "Node.js", "Express", "PostgreSQL", "Supabase (RLS)", "SQLite", "JWT"],
+  },
+  {
+    icon: LayoutGrid,
+    title: "Front-End e Web",
+    items: ["TypeScript", "React", "Next.js", "TanStack", "Vite", "Tailwind CSS", "shadcn/ui"],
+  },
+  {
+    icon: Bot,
+    title: "IA, Automação, Testes e Infra",
+    items: ["n8n", "Agentes de IA", "Gemini API", "Ollama", "FFmpeg", "Docker", "Zabbix", "GitHub Actions", "pytest", "Playwright"],
+  },
 ];
 
 const JOURNEY = [
   {
     icon: Briefcase,
     current: true,
-    title: "Estagiário de TI",
-    place: "R3R Imobiliária",
-    period: "Atual",
-    text: "Desenvolvimento e manutenção de sistemas internos em equipe, com ajustes em interfaces, APIs e bancos de dados. Criação e testes de fluxos automatizados de atendimento, integrações via WhatsApp e apoio na implantação de agentes de IA.",
+    title: "Desenvolvedor Full Stack (Estágio)",
+    place: "Imobiliária R3R",
+    period: "Nov 2026 – atual",
+    points: [
+      "Evolução e correção do sistema interno (front-end, API e back-end) com TypeScript e Python.",
+      "Sistema próprio de chamados com a gestão de TI, substituindo pedidos manuais pelo WhatsApp.",
+      "Fluxos no n8n, agentes de IA, Docker e monitoramento com Zabbix.",
+    ],
   },
   {
     icon: Briefcase,
     title: "Estagiário de TI",
-    place: "Grau Técnico",
-    period: "6 meses",
-    text: "Suporte de TI, desenvolvimento de soluções web e automação em Python para análise de planilhas acadêmicas.",
+    place: "Grau Técnico · Unidade Dirceu",
+    period: "Jul – Dez 2025",
+    points: [
+      "Instrutor e apoio técnico aos alunos, com foco em programação.",
+      "Automação em Python da análise de planilhas acadêmicas.",
+      "Manutenção de computadores, redes e estações de trabalho.",
+    ],
   },
   {
     icon: GraduationCap,
     title: "Análise e Desenvolvimento de Sistemas",
     place: "UNINASSAU",
-    period: "Em andamento",
-    text: "Formação em desenvolvimento de software, banco de dados e engenharia de sistemas.",
+    period: "Concluído em 2026",
+    points: [
+      "Tecnólogo em ADS: desenvolvimento de software, banco de dados e engenharia de sistemas.",
+      "Inglês: leitura técnica avançada e conversação básica/intermediária.",
+    ],
   },
 ];
 
@@ -60,12 +77,12 @@ export function About() {
         <SectionHeading
           eyebrow="Sobre"
           title="Quem está por trás da JK Systems."
-          description="Experiência real com sistemas em produção, aplicada ao seu negócio."
+          description="Desenvolvedor Full Stack com experiência em sistemas reais de empresa, aplicada ao seu negócio."
         />
 
         <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[340px_1fr]">
           {/* Cartão de perfil */}
-          <Reveal className="glass border-beam relative overflow-hidden rounded-3xl p-8 text-center shadow-card">
+          <Reveal className="glass border-beam relative overflow-hidden rounded-3xl p-8 text-center shadow-card lg:sticky lg:top-24 lg:self-start">
             <div
               aria-hidden
               className="absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-primary/20 blur-3xl"
@@ -92,7 +109,8 @@ export function About() {
 
             <h3 className="mt-6 text-xl font-semibold tracking-tight">João Kelvin B. Novais</h3>
             <p className="mt-1 text-sm font-medium text-primary">Desenvolvedor Full Stack</p>
-            <p className="mt-1 text-xs text-muted-foreground">Fundador da JK Systems</p>
+            <p className="mt-1 text-xs text-muted-foreground">Back-End · APIs · Automações · IA · Infraestrutura</p>
+            <p className="mt-1 text-xs text-muted-foreground">Fundador da JK Systems · Tecnólogo em ADS</p>
 
             <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-white/[0.03] px-3 py-1 text-xs text-muted-foreground">
               <MapPin className="h-3.5 w-3.5 text-primary" />
@@ -116,25 +134,18 @@ export function About() {
 
             <div className="mt-8 border-t border-border/50 pt-6 text-left">
               <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                Stack principal
+                Disponibilidade
               </p>
-              <motion.div
-                variants={stagger}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="flex flex-wrap gap-2"
-              >
-                {STACK.map((t) => (
-                  <motion.span
+              <div className="flex flex-wrap gap-2">
+                {["Remoto", "Híbrido", "Presencial", "Freelance"].map((t) => (
+                  <span
                     key={t}
-                    variants={fadeUp}
-                    className="rounded-full border border-border/60 bg-white/[0.03] px-3 py-1 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                    className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-300"
                   >
                     {t}
-                  </motion.span>
+                  </span>
                 ))}
-              </motion.div>
+              </div>
             </div>
           </Reveal>
 
@@ -143,61 +154,102 @@ export function About() {
             <Reveal className="glass rounded-3xl p-8 shadow-card sm:p-10">
               <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
                 <p>
-                  Sou <strong className="text-foreground">Desenvolvedor Full Stack</strong> e
-                  estudante de Análise e Desenvolvimento de Sistemas. Desenvolvo aplicações web
-                  com ênfase em <strong className="text-foreground">APIs REST</strong>,{" "}
-                  <strong className="text-foreground">automação de processos</strong> e{" "}
-                  <strong className="text-foreground">integração entre sistemas</strong>.
+                  Sou <strong className="text-foreground">Desenvolvedor Full Stack</strong>, graduado em
+                  Análise e Desenvolvimento de Sistemas pela UNINASSAU. Atuo na prática com{" "}
+                  <strong className="text-foreground">aplicações web</strong>,{" "}
+                  <strong className="text-foreground">APIs REST</strong>,{" "}
+                  <strong className="text-foreground">automações e agentes de IA</strong>, testes
+                  automatizados e infraestrutura.
                 </p>
                 <p>
-                  Pela JK Systems, crio soluções web sob medida para pequenos negócios. Um exemplo
-                  é o sistema de pedidos do Açaí Ki-Delícia, que reúne catálogo, personalização de
-                  produtos e envio do pedido pelo WhatsApp. Também trabalho com integrações entre
-                  sistemas e serviços como WhatsApp e Telegram por meio de APIs oficiais.
+                  Pela JK Systems, transformo essa experiência em soluções sob medida: sistemas de
+                  gestão, plataformas com IA, aplicativos desktop e sites que já estão em uso real, como
+                  o sistema de reservas de van e o de pedidos do Açaí Ki-Delícia.
                 </p>
                 <p>
-                  Uso ferramentas de IA, como Claude Code e Codex, para apoiar a implementação, a
-                  investigação de problemas e a documentação, o que traz mais agilidade sem abrir
-                  mão da revisão e da qualidade do código.
+                  Meu foco é <strong className="text-foreground">qualidade de código</strong>, segurança
+                  dos dados e desempenho em produção. Uso IA como Claude Code e Codex para ganhar
+                  agilidade, sempre com revisão e testes.
                 </p>
               </div>
             </Reveal>
 
-            {/* Trajetória */}
-            <motion.ol
-              variants={stagger}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              className="grid grid-cols-1 gap-4 md:grid-cols-3"
-            >
-              {JOURNEY.map((j) => (
-                <motion.li key={j.place} variants={fadeUp} className="h-full">
-                  <SpotlightCard className="glass h-full rounded-2xl p-5 shadow-card">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary/10 text-primary ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-                        <j.icon className="h-4 w-4" />
-                      </span>
+            {/* Trajetória: linha do tempo vertical */}
+            <div className="glass rounded-3xl p-6 shadow-card sm:p-8">
+              <h3 className="mb-6 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                Trajetória
+              </h3>
+              <ol className="relative space-y-8 border-l border-border/60 pl-8">
+                {JOURNEY.map((j) => (
+                  <motion.li
+                    key={j.place}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0 }}
+                    transition={{ duration: 0.5, ease: "easeOut" }}
+                    className="relative"
+                  >
+                    <span className="absolute -left-[49px] top-0 grid h-8 w-8 place-items-center rounded-full bg-background text-primary ring-1 ring-primary/40">
+                      <j.icon className="h-4 w-4" />
+                    </span>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <div>
+                        <h4 className="text-base font-semibold">{j.title}</h4>
+                        <p className="text-sm font-medium text-primary">{j.place}</p>
+                      </div>
                       <span
                         className={
                           j.current
-                            ? "inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400 ring-1 ring-inset ring-emerald-500/30"
-                            : "rounded-full bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-muted-foreground ring-1 ring-inset ring-border"
+                            ? "inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400 ring-1 ring-inset ring-emerald-500/30"
+                            : "rounded-full bg-white/[0.04] px-2.5 py-0.5 text-xs text-muted-foreground ring-1 ring-inset ring-border"
                         }
                       >
-                        {j.current && (
-                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                        )}
+                        {j.current && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />}
                         {j.period}
                       </span>
                     </div>
-                    <h4 className="mt-4 text-sm font-semibold">{j.title}</h4>
-                    <p className="text-xs font-medium text-primary">{j.place}</p>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{j.text}</p>
+                    <ul className="mt-3 space-y-1.5">
+                      {j.points.map((pt) => (
+                        <li key={pt} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.li>
+                ))}
+              </ol>
+            </div>
+
+            {/* Competências */}
+            <motion.div
+              variants={stagger}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0 }}
+              className="grid grid-cols-1 gap-4 md:grid-cols-3"
+            >
+              {SKILLS.map((g) => (
+                <motion.div key={g.title} variants={fadeUp} className="h-full">
+                  <SpotlightCard className="glass h-full rounded-2xl p-5 shadow-card">
+                    <div className="flex items-center gap-2">
+                      <g.icon className="h-4 w-4 text-primary" />
+                      <h4 className="text-sm font-semibold">{g.title}</h4>
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {g.items.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-full border border-border/60 bg-white/[0.03] px-2.5 py-0.5 text-[11px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
                   </SpotlightCard>
-                </motion.li>
+                </motion.div>
               ))}
-            </motion.ol>
+            </motion.div>
 
             <Reveal className="flex items-center gap-3 rounded-2xl border border-primary/20 bg-primary/5 px-5 py-4 text-sm text-muted-foreground">
               <Sparkles className="h-4 w-4 shrink-0 text-primary" />
