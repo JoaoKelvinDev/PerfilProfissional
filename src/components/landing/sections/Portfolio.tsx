@@ -1,10 +1,11 @@
-import { motion } from "motion/react";
-import { ArrowRight, CheckCircle2, Zap } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowRight, CheckCircle2, Star, Zap } from "lucide-react";
 
 import { WHATSAPP_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-import { PROJECTS, type Project } from "../data/projects";
+import { PROJECT_FILTERS, PROJECTS, type Project } from "../data/projects";
 import { TiltCard } from "../shared/effects";
 import { fadeUp, stagger } from "../shared/motion";
 import { SectionHeading } from "../shared/SectionHeading";
@@ -13,10 +14,21 @@ function ProjectCard({ p }: { p: Project }) {
   const isGithub = p.link?.includes("github");
 
   return (
-    <motion.div variants={fadeUp} className="h-full">
+    <motion.div
+      layout
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
+      exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
+      className="h-full"
+    >
     <TiltCard className="group h-full rounded-2xl" max={6}>
     <article
-      className="glass flex h-full flex-col overflow-hidden rounded-2xl border border-border/50 shadow-card transition-all duration-500 hover:border-primary/40 hover:shadow-[0_30px_80px_-30px_oklch(0.58_0.222_264/0.55)]"
+      className={cn(
+        "glass relative flex h-full flex-col overflow-hidden rounded-2xl border shadow-card transition-all duration-500 hover:border-primary/40 hover:shadow-[0_30px_80px_-30px_oklch(0.58_0.222_264/0.55)]",
+        p.featured ? "border-primary/40 ring-1 ring-primary/20" : "border-border/50",
+      )}
     >
       {/* Imagem */}
       <div
@@ -32,6 +44,13 @@ function ProjectCard({ p }: { p: Project }) {
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
           />
+        )}
+
+        {p.featured && (
+          <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold text-primary-foreground shadow-glow">
+            <Star className="h-3 w-3 fill-current" />
+            Destaque
+          </span>
         )}
 
         {/* Brilho que atravessa a imagem */}
@@ -116,7 +135,18 @@ function ProjectCard({ p }: { p: Project }) {
   );
 }
 
+type FilterId = (typeof PROJECT_FILTERS)[number]["id"];
+
 export function Portfolio() {
+  const [filter, setFilter] = useState<FilterId>("todos");
+
+  const visible = PROJECTS.filter(
+    (p) => filter === "todos" || p.filters.includes(filter),
+  ).sort((a, b) => Number(b.featured) - Number(a.featured));
+
+  const count = (id: FilterId) =>
+    id === "todos" ? PROJECTS.length : PROJECTS.filter((p) => p.filters.includes(id)).length;
+
   return (
     <section
       id="portfolio"
@@ -129,22 +159,68 @@ export function Portfolio() {
           description="Cada projeto foi desenvolvido para atender necessidades específicas, unindo estratégia, tecnologia e experiência do usuário."
         />
 
+        <div
+          role="tablist"
+          aria-label="Filtrar projetos por categoria"
+          className="mt-12 flex flex-wrap justify-center gap-2"
+        >
+          {PROJECT_FILTERS.map((f) => {
+            const active = filter === f.id;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setFilter(f.id)}
+                className={cn(
+                  "relative inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                  active
+                    ? "border-primary/60 text-primary-foreground"
+                    : "border-border/60 text-muted-foreground hover:border-primary/40 hover:text-foreground",
+                )}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="portfolio-filter"
+                    className="absolute inset-0 -z-10 rounded-full bg-primary shadow-glow"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                {f.label}
+                <span
+                  className={cn(
+                    "rounded-full px-1.5 text-xs tabular-nums",
+                    active ? "bg-white/20" : "bg-white/[0.06]",
+                  )}
+                >
+                  {count(f.id)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         <motion.div
+          layout
           variants={stagger}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0, margin: "0px 0px -15% 0px" }}
-          className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
-          {PROJECTS.map((project) => (
-            <ProjectCard
-              key={project.name}
-              p={project}
-            />
-          ))}
+          <AnimatePresence mode="popLayout">
+            {visible.map((project) => (
+              <ProjectCard
+                key={project.name}
+                p={project}
+              />
+            ))}
+          </AnimatePresence>
 
           {/* CTA */}
           <motion.div
+            layout
             variants={fadeUp}
             whileHover={{ y: -8 }}
             className="glass border-beam flex min-h-[520px] flex-col justify-between rounded-2xl border border-primary/20 p-8 shadow-card transition-all duration-300 hover:border-primary/40 hover:shadow-xl"
