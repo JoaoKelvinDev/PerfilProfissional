@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 /** Páginas públicas do AutoClips (site, privacidade e termos), exigidas pela auditoria do TikTok. */
 
 export const CONTACT_EMAIL = "jkelvindev@gmail.com";
-export const UPDATED_AT = "4 de dezembro de 2026";
+export const UPDATED_AT = "18 de dezembro de 2026";
 
 const NAV = [
   { to: "/autoclips", label: "AutoClips" },

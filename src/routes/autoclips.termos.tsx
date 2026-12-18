@@ -55,7 +55,7 @@ function Terms() {
 
       <Section title="4. Publicação no TikTok">
         <ul>
-          <li>O app só publica os cortes que você agendou, com as opções que você escolheu.</li>
+          <li>O app só publica os vídeos que você agendou ou aprovou, com as opções que você escolheu.</li>
           <li>O TikTok pode recusar, atrasar ou limitar publicações. A disponibilidade da API não depende do AutoClips.</li>
           <li>Você pode desconectar sua conta a qualquer momento no próprio app.</li>
         </ul>
@@ -83,7 +83,7 @@ function Terms() {
           <li>By using AutoClips you agree to these terms and to the Privacy Policy. AutoClips is provided by João Kelvin B. Novais (JK Systems), Brazil.</li>
           <li>AutoClips runs on your computer to create vertical captioned clips from your videos and, if you choose, publish them to your own TikTok account through the official API.</li>
           <li>Only use videos you own or are authorized to use. You are responsible for captions, settings and everything you publish, and you must follow TikTok&apos;s Terms of Service and Community Guidelines, including commercial content disclosure rules.</li>
-          <li>The app only publishes clips you scheduled, with the options you chose. TikTok may reject, delay or limit posts. You can disconnect your account at any time.</li>
+          <li>The app only publishes videos you scheduled or approved, with the options you chose. TikTok may reject, delay or limit posts. You can disconnect your account at any time.</li>
           <li>AutoClips is provided &quot;as is&quot;, without warranties, to the extent permitted by law. Brazilian law applies. Contact: {mail}.</li>
         </ul>
       </Section>

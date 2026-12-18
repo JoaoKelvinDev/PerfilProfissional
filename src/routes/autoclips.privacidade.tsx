@@ -66,7 +66,21 @@ function Privacy() {
           <li>
             <b>Google Gemini (opcional):</b> só se o criador configurar a própria chave de API. Nesse caso, o texto
             transcrito dos trechos e alguns quadros do vídeo são enviados ao Google para sugerir trechos, legendas
-            e o estilo da capa. Sem a chave, tudo é feito localmente. O uso segue os termos do Google.
+            e o estilo da capa, e o texto ou a transcrição de um vídeo indicado pelo criador para escrever
+            histórias animadas. Sem a chave, tudo é feito localmente. O uso segue os termos do Google.
+          </li>
+          <li>
+            <b>Vozes da Microsoft (Edge, opcional):</b> ao gerar narração com as vozes neurais, o texto das falas é
+            enviado ao serviço de voz da Microsoft para virar áudio. As vozes locais não enviam nada.
+          </li>
+          <li>
+            <b>Link para o celular (opcional, Cloudflare):</b> se o criador ligar a publicação pelo celular, o app abre
+            um túnel temporário da Cloudflare com um endereço protegido por chave, para o próprio criador baixar o
+            vídeo no celular. O vídeo passa pela Cloudflare só durante esse acesso e não fica guardado por nós.
+          </li>
+          <li>
+            <b>Kwai:</b> o app não acessa a conta do Kwai. O criador publica no Kwai pelo próprio aplicativo; o
+            AutoClips só prepara o vídeo, o título e a legenda.
           </li>
         </ul>
       </Section>
@@ -76,7 +90,10 @@ function Privacy() {
           <li><b>Desconectar:</b> o botão &quot;Desconectar&quot; no app revoga o acesso no TikTok e apaga os tokens guardados.</li>
           <li>Você também pode remover o acesso pelo app do TikTok, em Configurações e privacidade → Segurança → Apps e serviços.</li>
           <li><b>Apagar dados:</b> excluir um projeto no app apaga o vídeo, a transcrição e os cortes desse projeto do computador.</li>
-          <li>Nenhum vídeo é publicado sem que o criador tenha agendado aquele corte.</li>
+          <li>
+            <b>Aprovação:</b> nenhum vídeo é publicado sem a escolha do criador. O que o app agenda sozinho fica
+            &quot;Aguardando aprovação&quot; até o criador aprovar, escolhendo a privacidade e as interações daquele post.
+          </li>
         </ul>
       </Section>
 
@@ -114,12 +131,28 @@ function Privacy() {
           </li>
           <li>
             <b>Google Gemini (optional):</b> only if the creator configures their own API key, transcript text and
-            a few video frames are sent to Google to suggest clips, captions and the cover style.
+            a few video frames are sent to Google to suggest clips, captions and the cover style, and the text or
+            transcript of a video chosen by the creator is sent to write animated stories.
+          </li>
+          <li>
+            <b>Microsoft Edge voices (optional):</b> narration text is sent to Microsoft&apos;s speech service to
+            create the audio. Local voices send nothing.
+          </li>
+          <li>
+            <b>Phone link (optional, Cloudflare):</b> when the creator turns on phone publishing, the app opens a
+            temporary Cloudflare tunnel with a key-protected address so the creator can download the video on their
+            own phone. We do not store it.
+          </li>
+          <li>
+            <b>Kwai:</b> the app does not access Kwai accounts; the creator posts in the Kwai app and AutoClips only
+            prepares the video, title and caption.
           </li>
           <li>
             <b>Your controls:</b> &quot;Disconnect&quot; in the app revokes TikTok access and deletes the stored
             tokens; you can also remove access in the TikTok app. Deleting a project removes its video, transcript
-            and clips from the computer. Nothing is posted unless the creator scheduled that clip.
+            and clips from the computer. Nothing is posted without the creator&apos;s approval: videos scheduled by the
+            app wait as &quot;Awaiting approval&quot; until the creator approves them and picks the privacy level and
+            interactions for that post.
           </li>
           <li>Requests and questions: {mail}.</li>
         </ul>
