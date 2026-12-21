@@ -80,8 +80,8 @@ export const PROJECTS = [
 
     image: autoclipsai,
 
-    link: "/autoclips",
-    ctaLabel: "Conhecer projeto",
+    link: "https://github.com/JoaoKelvinDev/autoclips-ai",
+    ctaLabel: "Ver código",
   },
 
   {
@@ -268,8 +268,9 @@ export const PROJECTS = [
 
     image: personalfinancialcenter,
 
-    link: "https://github.com/JoaoKelvinDev/finance-hub-pessoal",
-    ctaLabel: "Ver código",
+    // Repositório privado: sem link, o card leva ao WhatsApp
+    link: "",
+    ctaLabel: "Pedir demonstração",
   },
 
   {

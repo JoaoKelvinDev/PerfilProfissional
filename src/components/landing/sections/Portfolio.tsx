@@ -122,7 +122,7 @@ function ProjectCard({ p }: { p: Project }) {
             rel="noopener noreferrer"
             className="group/link relative inline-flex items-center gap-2 font-medium text-primary transition-all hover:gap-3"
           >
-            {isGithub ? "Ver código" : "Acessar projeto"}
+            {!p.link ? "Pedir demonstração" : isGithub ? "Ver código" : "Acessar projeto"}
 
             <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5" />
             <span className="absolute -bottom-1 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover/link:w-full" />
@@ -143,6 +143,9 @@ export function Portfolio() {
   const visible = PROJECTS.filter(
     (p) => filter === "todos" || p.filters.includes(filter),
   ).sort((a, b) => Number(b.featured) - Number(a.featured));
+
+  // Quando a última linha do grid está cheia, o convite ocupa a largura toda
+  const wideCta = visible.length % 3 === 0;
 
   const count = (id: FilterId) =>
     id === "todos" ? PROJECTS.length : PROJECTS.filter((p) => p.filters.includes(id)).length;
@@ -223,7 +226,10 @@ export function Portfolio() {
             layout
             variants={fadeUp}
             whileHover={{ y: -8 }}
-            className="glass border-beam flex min-h-[520px] flex-col justify-between rounded-2xl border border-primary/20 p-8 shadow-card transition-all duration-300 hover:border-primary/40 hover:shadow-xl"
+            className={cn(
+              "glass border-beam flex min-h-[520px] flex-col justify-between rounded-2xl border border-primary/20 p-8 shadow-card transition-all duration-300 hover:border-primary/40 hover:shadow-xl",
+              wideCta && "lg:col-span-3 lg:min-h-0 lg:flex-row lg:items-center lg:gap-12",
+            )}
           >
             <div>
               <motion.div
@@ -267,7 +273,7 @@ export function Portfolio() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-shine mt-10 inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 font-medium text-primary-foreground shadow-glow transition-all duration-300 hover:scale-[1.03]"
+              className="btn-shine mt-10 inline-flex shrink-0 items-center justify-center rounded-xl bg-primary px-5 py-3 font-medium text-primary-foreground shadow-glow transition-all duration-300 hover:scale-[1.03]"
             >
               Solicitar orçamento
 
