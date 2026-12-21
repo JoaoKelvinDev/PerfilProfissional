@@ -178,7 +178,7 @@ export const PROJECTS = [
   },
 
   {
-    category: "Automação",
+    category: "API REST",
 
     name: "User Management API",
 
@@ -186,17 +186,19 @@ export const PROJECTS = [
     featured: false,
 
     description:
-      "Este projeto foi criado com foco em organização de código, segurança, padrões REST e pronto para produção, sendo ideal para portfólio e aplicações reais.",
+      "API de cadastro e login que serve de base para sites, aplicativos e sistemas com área restrita: as senhas nunca ficam expostas no banco e só usuários autenticados acessam os próprios dados.",
 
     highlights: [
-      "Integrações",
-      "Automação",
-      "Produtividade",
+      "Cadastro e login",
+      "Senhas protegidas com hash",
+      "Acesso por token JWT",
     ],
 
     tech: [
-      "JavaScript",
-      "APIs",
+      "Node.js",
+      "Express",
+      "Sequelize",
+      "MySQL",
     ],
 
     gradient: "from-cyan-500/40 via-cyan-500/10 to-transparent",
