@@ -68,7 +68,7 @@ export function Nav() {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-1 lg:flex">
             {NAV_LINKS.map((l) => (
               <a
                 key={l.href}
@@ -90,7 +90,7 @@ export function Nav() {
             ))}
           </nav>
 
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Button asChild size="sm" className="btn-shine group rounded-full shadow-glow">
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                 Conversar
@@ -101,7 +101,7 @@ export function Nav() {
 
           <button
             aria-label="Abrir menu"
-            className="grid h-9 w-9 place-items-center rounded-full border border-border/60 md:hidden"
+            className="grid h-9 w-9 place-items-center rounded-full border border-border/60 lg:hidden"
             onClick={() => setOpen((v) => !v)}
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -125,7 +125,7 @@ export function Nav() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="glass-strong mt-2 flex flex-col gap-1 rounded-2xl border border-border/60 p-3 md:hidden"
+            className="glass-strong mt-2 flex flex-col gap-1 rounded-2xl border border-border/60 p-3 lg:hidden"
           >
             {NAV_LINKS.map((l) => (
               <a

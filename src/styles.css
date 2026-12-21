@@ -123,6 +123,8 @@
 }
 
 @utility text-gradient {
+  /* Folga para o recorte do fundo não cortar g, ç, p e j */
+  padding-bottom: 0.15em;
   background: linear-gradient(180deg, oklch(0.99 0.002 260), oklch(0.72 0.02 260));
   -webkit-background-clip: text;
   background-clip: text;

@@ -101,7 +101,7 @@ export function Hero() {
               <span key={li} className="block">
                 {line.map((part, pi) =>
                   part.highlight ? (
-                    <motion.span key={pi} variants={word} className="text-shimmer inline-block">
+                    <motion.span key={pi} variants={word} className="text-shimmer -mb-[0.15em] inline-block pb-[0.15em]">
                       {part.text}
                       {pi < line.length - 1 ? " " : ""}
                     </motion.span>
@@ -139,7 +139,7 @@ export function Hero() {
           {/* Botões */}
           <motion.div
             variants={fadeUp}
-            className="mt-10 flex flex-col items-center gap-4 sm:flex-row lg:justify-start"
+            className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start"
           >
             <Magnetic className="w-full sm:w-auto">
               <Button asChild size="lg" className="btn-shine group w-full rounded-full shadow-glow sm:w-auto">
@@ -165,7 +165,7 @@ export function Hero() {
           {/* Indicadores */}
           <motion.div
             variants={stagger}
-            className="mt-10 flex flex-col gap-3 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:gap-6 lg:justify-start"
+            className="mt-10 flex flex-col gap-3 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:justify-center sm:gap-6 lg:justify-start"
           >
             {["Projetos personalizados", "Atendimento em todo o Brasil", "Suporte após a entrega"].map((t) => (
               <motion.div
