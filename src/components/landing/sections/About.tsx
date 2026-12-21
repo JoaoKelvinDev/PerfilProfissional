@@ -38,7 +38,9 @@ const JOURNEY = [
     points: [
       "Evolução e correção do sistema interno (front-end, API e back-end) com TypeScript e Python.",
       "Sistema próprio de chamados com a gestão de TI, substituindo pedidos manuais pelo WhatsApp.",
-      "Fluxos no n8n, agentes de IA, Docker e monitoramento com Zabbix.",
+      "Agente de IA no WhatsApp para atendimento e qualificação de clientes, com migração para a API oficial.",
+      "Sistemas internos: gestão de atividades da equipe, gerador de propostas e migração para um sistema de gestão próprio.",
+      "Integração de CRM, APIs e bases de dados, com fluxos no n8n, Docker e Zabbix.",
     ],
   },
   {
